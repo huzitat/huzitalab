@@ -3,8 +3,8 @@
   "version": "2.104.0",
   "description": "Blowfish theme for Hugo.",
   "scripts": {
-    "postinstall": "vendor-copy",
-    "assets": "rimraf assets/vendor && vendor-copy",
+    "postinstall": "vendor-copy && npm run build:mermaid",
+    "assets": "rimraf assets/vendor && vendor-copy && npm run build:mermaid",
     "dev": "NODE_ENV=development npx @tailwindcss/cli -c ./tailwind.config.js -i ./assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
     "build": "NODE_ENV=production npx @tailwindcss/cli -c ./tailwind.config.js -i ./assets/css/main.css -o ./assets/css/compiled/main.css --jit",
     "dev-windows": "set NODE_ENV=development&& npx @tailwindcss/cli -i ./assets/css/main.css -o ./assets/css/compiled/main.css --jit -w",
@@ -13,7 +13,8 @@
     "example": "hugo server -E -F --minify --source exampleSite --themesDir ../.. --buildDrafts -b http://localhost/ -p 1313",
     "example:core": "hugo server -E -F --minify --source exampleSite --themesDir ../.. --buildDrafts -b http://localhost/ -p 1313 --renderSegments core",
     "example:production": "hugo server -E -F --minify --source exampleSite --themesDir ../.. --buildDrafts -b http://localhost/ -p 1313 -e production",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "build:mermaid": "node scripts/build-mermaid.mjs"
   },
   "repository": {
     "type": "git",
@@ -39,6 +40,7 @@
     "@tailwindcss/cli": "^4.3.2",
     "@tailwindcss/typography": "^0.5.20",
     "chart.js": "^4.5.1",
+    "esbuild": "^0.28.2",
     "fuse.js": "~7.4.2",
     "katex": "^0.19.0",
     "lite-youtube-embed": "^0.3.4",
@@ -57,10 +59,6 @@
   },
   "vendorCopy": [],
   "devVendorCopy": [
-    {
-      "from": "node_modules/mermaid/dist/mermaid.min.js",
-      "to": "assets/lib/mermaid/mermaid.min.js"
-    },
     {
       "from": "node_modules/chart.js/dist/chart.umd.js",
       "to": "assets/lib/chart/chart.min.js"
